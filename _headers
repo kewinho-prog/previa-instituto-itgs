@@ -1,0 +1,9 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+/piloto/*
+  Cache-Control: public, max-age=86400
+/som/*
+  Cache-Control: public, max-age=86400
+/frames/*
+  Cache-Control: public, max-age=86400
