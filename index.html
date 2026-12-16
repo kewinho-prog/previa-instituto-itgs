@@ -4,42 +4,39 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Faz o AFA! · Apresentação Executiva | Instituto ITGS &amp; AFA.codes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23243F93'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2386EFAC'/%3E%3C/svg%3E" />
+<title>Faz o AFA! · Sala de Prévia | Instituto ITGS &amp; AFA.codes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23243F93'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%237AE582'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #F7F8FA;
-    --white: #FFFFFF;
-    --navy: #0A1D4D;
+    --navy-velvet: #071330;
+    --navy: #09183F;
     --cobalt: #243F93;
-    --green-light: #1B7A34;
-    --green-dark: #5DBC66;
-    --green-bright: #86EFAC;
-    --muted-light: #475569;
-    --muted-dark: #C7D6F2;
-    --rule-light: #CBD5E1;
-    --rule-dark: rgba(255, 255, 255, 0.22);
-    --maxw: 1280px;
-    --gutter: clamp(20px, 4.5vw, 64px);
+    --mint: #7AE582;
+    --green: #1B7A34;
+    --ivory: #F6F3EC;
+    --white: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --maxw: 1180px;
+    --gutter: clamp(18px, 4.5vw, 56px);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     margin: 0;
     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--paper);
-    color: var(--navy);
+    background: var(--ivory);
+    color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
   img, video { display: block; max-width: 100%; height: auto; }
-  button, input, textarea { font-family: inherit; }
+  button, textarea { font-family: inherit; }
 
-  /* Container editorial único */
   .wrap {
     width: 100%;
     max-width: var(--maxw);
@@ -48,904 +45,711 @@
     padding-right: var(--gutter);
   }
 
-  /* Top header plano (zero sombra, zero blur glass) */
-  .site-header {
-    background: var(--white);
-    border-bottom: 1.5px solid var(--navy);
+  /* Barra flutuante translúcida (estilo Apple) */
+  .topbar {
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(9, 24, 63, 0.08);
   }
-  .header-inner {
-    min-height: 74px;
+  .topbar-inner {
+    min-height: 68px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-  .brand-lockup {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    text-decoration: none;
-    min-width: 0;
-  }
-  .brand-lockup img.logo-itgs { height: 34px; width: auto; }
-  .brand-lockup img.logo-afa { height: 28px; width: auto; }
-  .brand-sep { width: 1px; height: 24px; background: var(--rule-light); flex-shrink: 0; }
-
-  .top-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-  .top-nav a {
-    text-decoration: none;
-    color: var(--navy);
-    font-size: 14px;
-    font-weight: 500;
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
-    white-space: nowrap;
-  }
-  .top-nav a:hover { border-bottom-color: var(--cobalt); color: var(--cobalt); }
-  .nav-action {
-    background: var(--green-light);
-    color: var(--white);
-    border: none;
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .nav-action:hover { background: #156329; }
-
-  /* Faixas editoriais chapadas — ritmo Print/Swiss */
-  .band {
-    padding-top: clamp(44px, 6vw, 84px);
-    padding-bottom: clamp(48px, 6.5vw, 92px);
-  }
-  .band-paper { background: var(--paper); color: var(--navy); }
-  .band-white { background: var(--white); color: var(--navy); }
-  .band-navy { background: var(--navy); color: var(--white); }
-  .band-cobalt { background: var(--cobalt); color: var(--white); }
-
-  /* Cabeçalho ledger 1px fixo em todas as 5 faixas */
-  .ledger {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     gap: 16px;
-    font-size: 14px;
-    font-weight: 500;
-    padding-bottom: 12px;
-    border-bottom: 1.5px solid var(--rule-light);
-    margin-bottom: clamp(22px, 3vw, 34px);
-    color: var(--muted-light);
-  }
-  .band-navy .ledger, .band-cobalt .ledger {
-    border-bottom-color: var(--rule-dark);
-    color: var(--muted-dark);
-  }
-  .ledger-num { font-variant-numeric: tabular-nums; flex-shrink: 0; }
-
-  /* Títulos = Conclusão (única cor de destaque nas palavras-chave) */
-  h1.finding {
-    margin: 0;
-    font-size: clamp(28px, 4.3vw, 54px);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    max-width: 24ch;
-  }
-  h2.finding {
-    margin: 0;
-    font-size: clamp(25px, 3.6vw, 46px);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.022em;
-    max-width: 26ch;
-  }
-  .accent-cobalt { color: var(--cobalt); }
-  .accent-mint { color: var(--green-dark); }
-  .accent-bright { color: var(--green-bright); }
-  .accent-green { color: var(--green-light); }
-
-  .lead {
-    margin: 18px 0 0;
-    font-size: clamp(16px, 1.45vw, 19px);
-    font-weight: 400;
-    color: var(--muted-light);
-    max-width: 66ch;
-  }
-  .band-navy .lead, .band-cobalt .lead { color: var(--muted-dark); }
-
-  /* Rodapé de fonte de 1 linha em toda faixa com dado */
-  .source-line {
-    margin-top: clamp(28px, 3.5vw, 44px);
-    padding-top: 14px;
-    border-top: 1px solid var(--rule-light);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    font-size: 13px;
-    color: var(--muted-light);
-  }
-  .band-navy .source-line, .band-cobalt .source-line {
-    border-top-color: var(--rule-dark);
-    color: var(--muted-dark);
-  }
-
-  /* FAIXA 1: Player 16:9 Cinema chapado (borda limpa 1.5px, zero sombra) */
-  .video-stage {
-    margin-top: clamp(28px, 3.5vw, 42px);
-    border: 1.5px solid var(--navy);
-    background: var(--navy);
-  }
-  .video-stage video {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: var(--navy);
-  }
-  .video-bar {
-    background: var(--navy);
-    color: var(--white);
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-    font-size: 14px;
-  }
-  .video-bar span.hl { color: var(--green-dark); font-weight: 600; }
-
-  /* FAIXA 2: Roteiro Narrado Interativo (Navy chapado) */
-  .player-grid {
-    margin-top: clamp(28px, 3.5vw, 40px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-    gap: clamp(24px, 3.5vw, 48px);
-    align-items: start;
-  }
-  .monitor-box {
-    border: 1.5px solid var(--rule-dark);
-    background: #061336;
-  }
-  .monitor-box img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .transport {
-    margin-top: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .transport-top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .btn-play {
-    background: var(--green-dark);
-    color: var(--navy);
-    border: none;
-    padding: 12px 22px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    min-width: 170px;
-  }
-  .btn-play:hover { background: var(--green-bright); }
-  .btn-flat {
-    background: transparent;
-    color: var(--white);
-    border: 1.5px solid var(--rule-dark);
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .btn-flat:hover { border-color: var(--white); }
-  .btn-flat[aria-pressed="true"] {
-    border-color: var(--green-dark);
-    color: var(--green-dark);
-  }
-  .time-readout {
-    margin-left: auto;
-    font-size: 15px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--white);
-  }
-  input[type="range"].scrub {
-    width: 100%;
-    accent-color: var(--green-dark);
-    cursor: pointer;
-    margin: 0;
-  }
-
-  /* Coluna do roteiro ativo */
-  .script-panel {
-    border-top: 2px solid var(--green-dark);
-    padding-top: 20px;
-  }
-  .scene-kicker {
-    display: flex;
-    justify-content: space-between;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--green-dark);
-    font-variant-numeric: tabular-nums;
-  }
-  .scene-heading {
-    margin: 10px 0 0;
-    font-size: clamp(20px, 2vw, 26px);
-    font-weight: 700;
-    line-height: 1.22;
-    color: var(--white);
-  }
-  .scene-speech {
-    margin: 18px 0 0;
-    font-size: clamp(16px, 1.35vw, 18px);
-    line-height: 1.65;
-    color: #EEF2FB;
-  }
-  .scene-visual {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--rule-dark);
-    font-size: 14px;
-    color: var(--muted-dark);
-  }
-  .scene-check-row {
-    margin-top: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .btn-approve-scene {
-    background: transparent;
-    color: var(--white);
-    border: 1.5px solid var(--rule-dark);
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-approve-scene.is-ok {
-    background: var(--green-dark);
-    border-color: var(--green-dark);
-    color: var(--navy);
-  }
-
-  /* Índice horizontal de cenas (fios chapados, sem pílulas arredondadas) */
-  .scene-index {
-    margin-top: 32px;
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    border-top: 1px solid var(--rule-dark);
-  }
-  .scene-tab {
-    background: transparent;
-    border: none;
-    border-top: 3px solid transparent;
-    border-right: 1px solid var(--rule-dark);
-    padding: 14px 10px;
-    text-align: left;
-    color: var(--muted-dark);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .scene-tab:last-child { border-right: none; }
-  .scene-tab .t-num { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .scene-tab .t-tc { font-size: 12px; font-variant-numeric: tabular-nums; opacity: 0.85; }
-  .scene-tab.active {
-    border-top-color: var(--green-dark);
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--white);
-  }
-  .scene-tab.active .t-num { color: var(--green-dark); }
-  .scene-tab.approved .t-num::after { content: " ✓"; color: var(--green-dark); }
-
-  /* FAIXA 3: Grade das 8 pranchas do Storyboard */
-  .boards-grid {
-    margin-top: clamp(28px, 3.5vw, 40px);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(28px, 3.2vw, 44px) clamp(24px, 3vw, 40px);
-  }
-  .board-item {
-    display: flex;
-    flex-direction: column;
-    border-top: 1.5px solid var(--navy);
-    padding-top: 16px;
-  }
-  .board-img-wrap {
-    border: 1px solid var(--rule-light);
-    background: var(--navy);
-    cursor: pointer;
-  }
-  .board-img-wrap img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .board-meta {
-    margin-top: 14px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--cobalt);
-    font-variant-numeric: tabular-nums;
-  }
-  .board-title {
-    margin: 6px 0 0;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.24;
-    color: var(--navy);
-  }
-  .board-desc {
-    margin: 8px 0 0;
-    font-size: 14px;
-    color: var(--muted-light);
-    flex: 1;
-  }
-  .board-foot {
-    margin-top: 14px;
     padding-top: 10px;
-    border-top: 1px solid var(--rule-light);
+    padding-bottom: 10px;
+  }
+  .brand {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    font-size: 12px;
-    color: var(--muted-light);
-  }
-  .text-link {
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--cobalt);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .text-link:hover { text-decoration: underline; }
-
-  /* FAIXA 4: Números monumentais chapados (ZERO cards arredondados) */
-  .facts-grid {
-    margin-top: clamp(32px, 4vw, 48px);
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
-  }
-  .fact-col {
-    border-top: 2px solid var(--green-bright);
-    padding-top: 20px;
-  }
-  .fact-num {
-    font-size: clamp(44px, 4.8vw, 72px);
-    font-weight: 300;
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: var(--white);
-    font-variant-numeric: tabular-nums;
-  }
-  .fact-label {
-    margin-top: 16px;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--green-bright);
-    line-height: 1.3;
-  }
-  .fact-sub {
-    margin-top: 8px;
-    font-size: 14px;
-    color: #E2EBFA;
-    line-height: 1.48;
-  }
-
-  /* FAIXA 5: Pedido final em 1 frase + ações claras */
-  .ask-actions {
-    margin-top: 32px;
-    display: flex;
-    flex-wrap: wrap;
     gap: 16px;
-    align-items: center;
+    text-decoration: none;
   }
-  .btn-primary-ask {
-    background: var(--green-light);
-    color: var(--white);
-    border: 1.5px solid var(--green-light);
-    padding: 16px 28px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .btn-primary-ask:hover { background: #145e27; }
-  .btn-secondary-ask {
-    background: transparent;
-    color: var(--navy);
-    border: 1.5px solid var(--navy);
-    padding: 16px 24px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-secondary-ask:hover { background: var(--paper); }
-
-  .site-footer {
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1.5px solid var(--navy);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  .footer-logos {
+  .brand img.itgs { height: 30px; width: auto; }
+  .brand img.afa { height: 25px; width: auto; }
+  .brand-div { width: 1px; height: 22px; background: rgba(9, 24, 63, 0.14); }
+  .nav-links {
     display: flex;
     align-items: center;
     gap: 24px;
   }
-  .footer-logos img.logo-itgs { height: 42px; width: auto; }
-  .footer-logos img.logo-afa { height: 34px; width: auto; }
-  .footer-note {
-    font-size: 13px;
-    color: var(--muted-light);
-    text-align: right;
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    opacity: 0.78;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .pill-cta {
+    background: var(--green);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
+  }
+  .pill-cta:hover { background: #156229; transform: translateY(-1px); }
+
+  /* SEÇÃO 1: SALA DE CINEMA (HERO) */
+  .cinema-hero {
+    background: radial-gradient(ellipse 85% 70% at 50% 18%, #153175 0%, var(--navy-velvet) 68%, #040B1D 100%);
+    color: #FFFFFF;
+    padding: clamp(44px, 6vw, 82px) 0 clamp(56px, 7vw, 96px);
+  }
+  .hero-copy {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto clamp(28px, 4vw, 44px);
+  }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 12px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: clamp(34px, 5.2vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .hero-sub {
+    margin: 14px auto 0;
+    font-size: clamp(15px, 1.5vw, 19px);
+    font-weight: 400;
+    color: rgba(226, 234, 249, 0.84);
+    max-width: 52ch;
   }
 
-  /* Modal plano de aprovação (zero sombra exagerada) */
-  .modal-backdrop {
+  /* Palco de vídeo flutuante arredondado */
+  .cinema-stage {
+    position: relative;
+    max-width: 1060px;
+    margin: 0 auto;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #040B1D;
+    box-shadow: 0 42px 110px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  .cinema-stage video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #040B1D;
+  }
+  .cinema-caption {
+    margin: 18px auto 0;
+    max-width: 1060px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 13px;
+    color: rgba(203, 217, 245, 0.72);
+    padding: 0 6px;
+  }
+  .cinema-caption strong { color: var(--mint); font-weight: 600; }
+
+  /* SEÇÃO 2: ROTEIRO NARRADO INTERATIVO (MARFIM QUENTE) */
+  .story-section {
+    padding: clamp(56px, 7vw, 100px) 0;
+    background: var(--ivory);
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    margin-bottom: clamp(28px, 3.8vw, 42px);
+  }
+  .section-title {
+    margin: 0;
+    font-size: clamp(26px, 3.6vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+    color: var(--navy);
+  }
+  .duration-pill {
+    background: rgba(36, 63, 147, 0.09);
+    color: var(--cobalt);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .player-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(24px, 3.8vw, 48px);
+    align-items: start;
+  }
+  .frame-stage {
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--navy);
+    box-shadow: 0 28px 70px rgba(9, 24, 63, 0.14);
+  }
+  .frame-stage img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Controles suaves estilo Apple */
+  .audio-bar {
+    margin-top: 18px;
+    background: var(--white);
+    border-radius: 22px;
+    padding: 16px 20px;
+    box-shadow: 0 12px 34px rgba(9, 24, 63, 0.06);
+  }
+  .scrub {
+    width: 100%;
+    accent-color: var(--cobalt);
+    cursor: pointer;
+    margin: 0 0 12px;
+  }
+  .controls-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-play {
+    background: var(--cobalt);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 158px;
+  }
+  .btn-play:hover { background: #1d357e; }
+  .btn-soft {
+    background: #F1F4FA;
+    color: var(--navy);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-soft:hover { background: #E3E9F5; }
+  .btn-soft[aria-pressed="true"] {
+    background: rgba(27, 122, 52, 0.12);
+    color: var(--green);
+  }
+  .time-txt {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  /* Painel limpo do texto falado */
+  .script-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: clamp(24px, 3vw, 34px);
+    box-shadow: 0 18px 50px rgba(9, 24, 63, 0.07);
+  }
+  .script-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cobalt);
+    font-variant-numeric: tabular-nums;
+  }
+  .script-heading {
+    margin: 10px 0 0;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+  .script-body {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.68;
+    color: #1E293B;
+  }
+  .script-note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(9, 24, 63, 0.08);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .script-foot {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-check {
+    background: #F1F4FA;
+    color: var(--navy);
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-check.is-ok {
+    background: var(--green);
+    color: #FFFFFF;
+  }
+
+  /* Filmstrip compacto das 8 cenas */
+  .filmstrip {
+    margin-top: clamp(32px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .strip-card {
+    background: var(--white);
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 8px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(9, 24, 63, 0.05);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .strip-card:hover { transform: translateY(-2px); }
+  .strip-card.active { border-color: var(--cobalt); }
+  .strip-thumb {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--navy);
+  }
+  .strip-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .strip-tc {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(9, 24, 63, 0.82);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .strip-meta {
+    padding: 10px 6px 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .strip-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cobalt);
+    flex-shrink: 0;
+  }
+  .strip-card.approved .strip-num::after { content: " ✓"; color: var(--green); }
+  .strip-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.28;
+  }
+
+  /* SEÇÃO 3: APROVAÇÃO LIMPA */
+  .approve-section {
+    background: var(--white);
+    padding: clamp(52px, 6.5vw, 88px) 0 clamp(40px, 5vw, 60px);
+    text-align: center;
+  }
+  .approve-title {
+    margin: 0 auto;
+    max-width: 18ch;
+    font-size: clamp(28px, 3.8vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--navy);
+  }
+  .approve-sub {
+    margin: 14px auto 0;
+    max-width: 48ch;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .approve-btns {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .btn-approve-big {
+    background: var(--green);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 14px 32px rgba(27, 122, 52, 0.24);
+  }
+  .btn-approve-big:hover { background: #145f28; }
+  .btn-outline-big {
+    background: #F1F4FA;
+    color: var(--navy);
+    border: none;
+    border-radius: 999px;
+    padding: 15px 26px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline-big:hover { background: #E3E9F5; }
+
+  .footer {
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(9, 24, 63, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .footer-logos { display: flex; align-items: center; gap: 22px; }
+  .footer-logos img.itgs { height: 36px; width: auto; }
+  .footer-logos img.afa { height: 30px; width: auto; }
+  .footer-copy { font-size: 13px; color: var(--muted); text-align: right; }
+
+  /* Modal suave */
+  .modal-bg {
     position: fixed;
     inset: 0;
-    background: rgba(10, 29, 77, 0.72);
+    background: rgba(7, 19, 48, 0.62);
+    backdrop-filter: blur(8px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    z-index: 80;
+    padding: 18px;
+    z-index: 90;
   }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
     background: var(--white);
-    color: var(--navy);
-    border: 2px solid var(--navy);
+    border-radius: 28px;
     width: 100%;
-    max-width: 580px;
-    padding: clamp(22px, 4vw, 34px);
-    max-height: 90vh;
-    overflow-y: auto;
+    max-width: 540px;
+    padding: clamp(24px, 4vw, 34px);
+    box-shadow: 0 36px 90px rgba(4, 11, 29, 0.34);
+    text-align: left;
   }
-  .modal-head {
+  .modal-top {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 1.5px solid var(--rule-light);
-    padding-bottom: 12px;
-    margin-bottom: 18px;
+    align-items: center;
+    margin-bottom: 12px;
   }
-  .modal-head h3 { margin: 0; font-size: 22px; font-weight: 700; }
-  .modal-close {
-    background: none;
+  .modal-top h3 { margin: 0; font-size: 21px; font-weight: 700; color: var(--navy); }
+  .modal-x {
+    background: #F1F4FA;
     border: none;
-    font-size: 24px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 20px;
     color: var(--navy);
     cursor: pointer;
-    padding: 0 4px;
   }
-  .modal-box label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .modal-box textarea {
+  .modal-sheet textarea {
     width: 100%;
-    min-height: 110px;
-    border: 1.5px solid var(--navy);
-    padding: 12px;
+    min-height: 112px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 14px;
     font-size: 15px;
-    color: var(--navy);
+    color: var(--ink);
     resize: vertical;
   }
-  .modal-actions {
-    margin-top: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+  .modal-sheet textarea:focus { outline: none; border-color: var(--cobalt); }
+  .modal-btns { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+
   .toast {
     position: fixed;
     left: 50%;
     bottom: 24px;
     transform: translateX(-50%);
     background: var(--navy);
-    color: var(--white);
-    border: 1.5px solid var(--green-dark);
-    padding: 12px 20px;
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 12px 22px;
     font-size: 14px;
     font-weight: 600;
     display: none;
-    z-index: 95;
+    z-index: 99;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
   }
   .toast.show { display: block; }
 
-  /* Responsividade impecável em Tablet (<= 960px) e Mobile (390px) */
   @media (max-width: 960px) {
-    .player-grid { grid-template-columns: 1fr; }
-    .scene-index { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .scene-tab:nth-child(4) { border-right: none; }
-    .scene-tab:nth-child(n+5) { border-top: 1px solid var(--rule-dark); }
-    .boards-grid { grid-template-columns: 1fr; }
-    .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .player-layout { grid-template-columns: 1fr; }
+    .filmstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .top-nav a { display: none; }
-    .brand-lockup img.logo-itgs { height: 28px; }
-    .brand-lockup img.logo-afa { height: 23px; }
-    .nav-action { padding: 9px 14px; font-size: 13px; }
-    .transport-top { gap: 10px; }
+    .nav-links a { display: none; }
+    .brand img.itgs { height: 25px; }
+    .brand img.afa { height: 21px; }
+    .cinema-stage { border-radius: 18px; }
     .btn-play { width: 100%; min-width: 0; }
-    .time-readout { margin-left: 0; width: 100%; }
-    .facts-grid { grid-template-columns: 1fr; gap: 24px; }
-    .ask-actions { flex-direction: column; align-items: stretch; }
-    .btn-primary-ask, .btn-secondary-ask { width: 100%; text-align: center; }
-    .footer-note { text-align: left; }
+    .time-txt { margin-left: 0; width: 100%; }
+    .filmstrip { grid-template-columns: 1fr; }
+    .approve-btns { flex-direction: column; align-items: stretch; }
+    .btn-approve-big, .btn-outline-big { width: 100%; }
+    .footer-copy { text-align: left; }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand-lockup" href="#animacao" aria-label="Instituto ITGS e AFA.codes">
-      <img class="logo-itgs" src="referencia/logo-itgs-01.png" alt="Instituto ITGS" />
-      <span class="brand-sep" aria-hidden="true"></span>
-      <img class="logo-afa" src="referencia/logo-afa.png" alt="AFA.codes" />
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#filme" aria-label="Instituto ITGS e AFA.codes">
+      <img class="itgs" src="referencia/logo-itgs-01.png" alt="Instituto ITGS" />
+      <span class="brand-div" aria-hidden="true"></span>
+      <img class="afa" src="referencia/logo-afa.png" alt="AFA.codes" />
     </a>
-    <nav class="top-nav" aria-label="Navegação da apresentação">
-      <a href="#animacao">Animação (30s)</a>
+    <nav class="nav-links" aria-label="Navegação">
+      <a href="#filme">Animação (30s)</a>
       <a href="#roteiro">Roteiro (3m23s)</a>
-      <a href="#pranchas">8 Pranchas</a>
-      <a href="#fatos">Dados</a>
-      <button type="button" class="nav-action" id="openApproveTop">Aprovar</button>
+      <button type="button" class="pill-cta" id="openTop">Aprovar</button>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- FAIXA 01 · CONCLUSÃO EM PRIMEIRO LUGAR + VÍDEO 100X -->
-  <section class="band band-paper" id="animacao">
+  <!-- SALA DE CINEMA -->
+  <section class="cinema-hero" id="filme">
     <div class="wrap">
-      <div class="ledger">
-        <span>Filme Institucional 16:9 · Padrão Visual e Roteiro</span>
-        <span class="ledger-num">01 / 05</span>
+      <div class="hero-copy">
+        <span class="hero-kicker">Filme Institucional 16:9 · Prévia Executiva</span>
+        <h1 class="hero-title">Faz o AFA!</h1>
+        <p class="hero-sub">
+          Assista ao padrão visual de 30 segundos (sem locução) e, logo abaixo, ouça o roteiro completo cena a cena.
+        </p>
       </div>
-      <h1 class="finding">
-        O filme <span class="accent-cobalt">&ldquo;Faz o AFA!&rdquo;</span> explica o endereço digital em <span class="accent-cobalt">3 min 23 s</span>, pronto para sua validação.
-      </h1>
-      <p class="lead">
-        Assista abaixo à demonstração de 30 segundos do padrão gráfico e sonoro (sem locução) e, na sequência, ouça o roteiro completo sincronizado cena a cena.
-      </p>
 
-      <div class="video-stage">
-        <video id="motionVideo" controls playsinline preload="metadata" poster="frames/v14-01.jpg">
+      <div class="cinema-stage">
+        <video id="motionVideo" controls playsinline preload="metadata" poster="frames/v15-poster.jpg">
           <source src="piloto/padrao-animacao-100x.mp4" type="video/mp4" />
           Seu navegador não suporta vídeo HTML5.
         </video>
-        <div class="video-bar">
-          <span>Padrão de animação e motion · 1920×1080 · 30 fps · 30 segundos</span>
-          <span class="hl">Trilha e efeitos sonoros reais · sem locução</span>
-        </div>
       </div>
-
-      <div class="source-line">
-        <span>Base visual alinhada à identidade oficial ITGS / AFA.codes e aos dados CNEFE/IBGE 2022</span>
-        <strong>Instituto ITGS · AFA.codes</strong>
+      <div class="cinema-caption">
+        <span>Padrão de animação e storytelling · 1920×1080 · 30 fps</span>
+        <span><strong>Som e SFX reais</strong> · versão visual sem voz</span>
       </div>
     </div>
   </section>
 
-  <!-- FAIXA 02 · ROTEIRO NARRADO INTERATIVO (NAVY CHAPADO) -->
-  <section class="band band-navy" id="roteiro">
+  <!-- ROTEIRO NARRADO INTERATIVO -->
+  <section class="story-section" id="roteiro">
     <div class="wrap">
-      <div class="ledger">
-        <span>Roteiro Narrado Completo · 8 Cenas Sincronizadas</span>
-        <span class="ledger-num">02 / 05</span>
+      <div class="section-head">
+        <h2 class="section-title">Roteiro narrado em 8 cenas.</h2>
+        <span class="duration-pill">Duração total: 03:23</span>
       </div>
-      <h2 class="finding">
-        1 em cada 4 endereços no Brasil é impreciso: <span class="accent-mint">ouça os 3 min 23 s</span> narrados cena a cena.
-      </h2>
 
-      <div class="player-grid">
+      <div class="player-layout">
         <div>
-          <div class="monitor-box">
-            <img id="stageImg" src="frames/v14-01.jpg" alt="Cena 01 do storyboard" />
+          <div class="frame-stage">
+            <img id="stageImg" src="frames/v15-01.jpg" alt="Cena 01" />
           </div>
-          <div class="transport">
-            <input type="range" id="scrubBar" class="scrub" min="0" max="202.96" step="0.1" value="0" aria-label="Linha do tempo do roteiro narrado" />
-            <div class="transport-top">
+          <div class="audio-bar">
+            <input type="range" id="scrubBar" class="scrub" min="0" max="202.96" step="0.1" value="0" aria-label="Linha do tempo" />
+            <div class="controls-row">
               <button type="button" class="btn-play" id="playBtn">▶ Ouvir roteiro</button>
-              <button type="button" class="btn-flat" id="prevBtn">← Anterior</button>
-              <button type="button" class="btn-flat" id="nextBtn">Próxima →</button>
-              <button type="button" class="btn-flat" id="musicBtn" aria-pressed="true">Trilha: Ligada</button>
-              <span class="time-readout" id="timeReadout">00:00 / 03:23</span>
+              <button type="button" class="btn-soft" id="prevBtn">← Anterior</button>
+              <button type="button" class="btn-soft" id="nextBtn">Próxima →</button>
+              <button type="button" class="btn-soft" id="musicBtn" aria-pressed="true">Trilha ligada</button>
+              <span class="time-txt" id="timeTxt">00:00 / 03:23</span>
             </div>
           </div>
         </div>
 
-        <div class="script-panel">
-          <div class="scene-kicker">
-            <span id="sceneNum">Cena 01 / 08</span>
-            <span id="sceneTc">00:00–00:22</span>
+        <div class="script-card">
+          <div class="script-meta">
+            <span id="scNum">Cena 01 / 08</span>
+            <span id="scTc">00:00–00:18</span>
           </div>
-          <h3 class="scene-heading" id="sceneTitle">1 em cada 4 endereços é impreciso no Brasil</h3>
-          <p class="scene-speech" id="sceneSpeech">No Brasil, um em cada quatro endereços cadastrados apresenta erro ou falta de informação. Para milhões de famílias em áreas rurais ou de expansão urbana, receber uma entrega, chamar um transporte ou fazer um cadastro básico ainda exige explicar ponto de referência toda vez.</p>
-          <div class="scene-visual" id="sceneVisual">Animação editorial (Papel Branco) · Matriz de 100 pontos destacando os 25% de endereços sem número ou imprecisos (IBGE · CNEFE 2022).</div>
-          <div class="scene-check-row">
-            <button type="button" class="btn-approve-scene" id="approveSceneBtn">Marcar cena como aprovada</button>
-            <span id="approvedCounter" style="font-size:13px; color:#C7D6F2;">0 de 8 cenas marcadas</span>
+          <h3 class="script-heading" id="scTitle">1 em cada 4 endereços é impreciso</h3>
+          <p class="script-body" id="scSpeech">No Brasil, um em cada quatro endereços cadastrados apresenta erro ou falta de informação. Para milhões de famílias em áreas rurais ou de expansão urbana, receber uma entrega, chamar um transporte ou fazer um cadastro básico ainda exige explicar ponto de referência toda vez.</p>
+          <div class="script-note" id="scVisual">Metáfora visual das casas abrindo para o cenário nacional (IBGE · CNEFE 2022).</div>
+          <div class="script-foot">
+            <button type="button" class="btn-check" id="checkSceneBtn">Marcar cena como aprovada</button>
+            <span id="checkCount" style="font-size:13px; color:#64748B;">0 de 8 marcadas</span>
           </div>
         </div>
       </div>
 
-      <div class="scene-index" id="sceneIndex" role="tablist" aria-label="Cenas do roteiro"></div>
-
-      <div class="source-line">
-        <span>Áudio guia em 48 kHz com piano documental e registros reais de Boa Vista (30/11/2026)</span>
-        <strong>Duração total: 03:23</strong>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAIXA 03 · AS 8 PRANCHAS DO STORYBOARD (PAPEL BRANCO) -->
-  <section class="band band-paper" id="pranchas">
-    <div class="wrap">
-      <div class="ledger">
-        <span>Pranchas do Storyboard · Quadro a Quadro</span>
-        <span class="ledger-num">03 / 05</span>
-      </div>
-      <h2 class="finding">
-        Cada uma das <span class="accent-cobalt">8 cenas</span> prova um único fato com dados do IBGE, do ITGS e de Boa Vista.
-      </h2>
-      <p class="lead">
-        Clique em qualquer prancha abaixo para saltar diretamente para o trecho correspondente no reprodutor narrado.
-      </p>
-
-      <div class="boards-grid">
+      <div class="filmstrip" id="filmstrip">
         
-            <article class="board-item" data-jump="0">
-              <div class="board-img-wrap">
-                <img src="frames/v14-01.jpg" alt="Cena 01: 1 em cada 4 endereços é impreciso no Brasil" loading="lazy" decoding="async" />
+            <button type="button" class="strip-card" data-jump="0">
+              <div class="strip-thumb">
+                <img src="frames/v15-01.jpg" alt="Cena 01: 1 em cada 4 endereços é impreciso" loading="lazy" decoding="async" />
+                <span class="strip-tc">00:00–00:18</span>
               </div>
-              <div class="board-meta">
-                <span class="board-num">01 / 08</span>
-                <span class="board-tc">00:00–00:18</span>
+              <div class="strip-meta">
+                <span class="strip-num">01</span>
+                <span class="strip-title">1 em cada 4 endereços é impreciso</span>
               </div>
-              <h3 class="board-title">1 em cada 4 endereços é impreciso no Brasil</h3>
-              <p class="board-desc">Animação editorial (Papel Branco) · Matriz de 100 pontos destacando os 25% de endereços sem número ou imprecisos (IBGE · CNEFE 2022).</p>
-              <div class="board-foot">
-                <span>Fonte: IBGE · CNEFE 2022</span>
-                <button type="button" class="text-link" data-jump-btn="0">Ouvir cena →</button>
+            </button>
+            <button type="button" class="strip-card" data-jump="1">
+              <div class="strip-thumb">
+                <img src="frames/v15-02.jpg" alt="Cena 02: A rota abre em um clique" loading="lazy" decoding="async" />
+                <span class="strip-tc">00:18–00:47</span>
               </div>
-            </article>
-            <article class="board-item" data-jump="1">
-              <div class="board-img-wrap">
-                <img src="frames/v14-02.jpg" alt="Cena 02: Em campo, o código abre a rota exata em um clique" loading="lazy" decoding="async" />
+              <div class="strip-meta">
+                <span class="strip-num">02</span>
+                <span class="strip-title">A rota abre em um clique</span>
               </div>
-              <div class="board-meta">
-                <span class="board-num">02 / 08</span>
-                <span class="board-tc">00:18–00:47</span>
+            </button>
+            <button type="button" class="strip-card" data-jump="2">
+              <div class="strip-thumb">
+                <img src="frames/v15-03.jpg" alt="Cena 03: Do CEP da rua aos 4×4 metros" loading="lazy" decoding="async" />
+                <span class="strip-tc">00:47–01:15</span>
               </div>
-              <h3 class="board-title">Em campo, o código abre a rota exata em um clique</h3>
-              <p class="board-desc">Registro real em Boa Vista (30/11/2026) · Apresentação de Filipe Rocha + demonstração prática abrindo a rota no mapa do carro.</p>
-              <div class="board-foot">
-                <span>Fonte: Acervo de campo ITGS · Boa Vista (RR)</span>
-                <button type="button" class="text-link" data-jump-btn="1">Ouvir cena →</button>
+              <div class="strip-meta">
+                <span class="strip-num">03</span>
+                <span class="strip-title">Do CEP da rua aos 4×4 metros</span>
               </div>
-            </article>
-            <article class="board-item" data-jump="2">
-              <div class="board-img-wrap">
-                <img src="frames/v14-03.jpg" alt="Cena 03: 8 caracteres apontam qualquer porta em 4×4 metros" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="strip-card" data-jump="3">
+              <div class="strip-thumb">
+                <img src="frames/v15-04.jpg" alt="Cena 04: Abre o mapa, toca na porta, pronto" loading="lazy" decoding="async" />
+                <span class="strip-tc">01:15–01:39</span>
               </div>
-              <div class="board-meta">
-                <span class="board-num">03 / 08</span>
-                <span class="board-tc">00:47–01:15</span>
+              <div class="strip-meta">
+                <span class="strip-num">04</span>
+                <span class="strip-title">Abre o mapa, toca na porta, pronto</span>
               </div>
-              <h3 class="board-title">8 caracteres apontam qualquer porta em 4×4 metros</h3>
-              <p class="board-desc">Cartografia sobre satélite real de Boa Vista · Comparação direta entre a escala do CEP tradicional e a célula de 4×4 m no portão.</p>
-              <div class="board-foot">
-                <span>Fonte: AFA.codes · Grade Base32 (nível 36)</span>
-                <button type="button" class="text-link" data-jump-btn="2">Ouvir cena →</button>
+            </button>
+            <button type="button" class="strip-card" data-jump="4">
+              <div class="strip-thumb">
+                <img src="frames/v15-05.jpg" alt="Cena 05: Placa azul e comprovante com QR" loading="lazy" decoding="async" />
+                <span class="strip-tc">01:39–02:11</span>
               </div>
-            </article>
-            <article class="board-item" data-jump="3">
-              <div class="board-img-wrap">
-                <img src="frames/v14-04.jpg" alt="Cena 04: O morador gera seu código em menos de 1 minuto" loading="lazy" decoding="async" />
+              <div class="strip-meta">
+                <span class="strip-num">05</span>
+                <span class="strip-title">Placa azul e comprovante com QR</span>
               </div>
-              <div class="board-meta">
-                <span class="board-num">04 / 08</span>
-                <span class="board-tc">01:15–01:39</span>
+            </button>
+            <button type="button" class="strip-card" data-jump="5">
+              <div class="strip-thumb">
+                <img src="frames/v15-06.jpg" alt="Cena 06: Boa Vista: Lei 2.870/2026 na rua" loading="lazy" decoding="async" />
+                <span class="strip-tc">02:11–02:42</span>
               </div>
-              <h3 class="board-title">O morador gera seu código em menos de 1 minuto</h3>
-              <p class="board-desc">Demonstração no navegador (app.afa.codes) · Três passos objetivos: abrir o mapa, tocar no portão e receber o código grátis sem cadastro.</p>
-              <div class="board-foot">
-                <span>Fonte: app.afa.codes · Gratuito e sem aplicativo</span>
-                <button type="button" class="text-link" data-jump-btn="3">Ouvir cena →</button>
+              <div class="strip-meta">
+                <span class="strip-num">06</span>
+                <span class="strip-title">Boa Vista: Lei 2.870/2026 na rua</span>
               </div>
-            </article>
-            <article class="board-item" data-jump="4">
-              <div class="board-img-wrap">
-                <img src="frames/v14-05.jpg" alt="Cena 05: O código vira placa azul opcional e comprovante A4 com QR" loading="lazy" decoding="async" />
+            </button>
+            <button type="button" class="strip-card" data-jump="6">
+              <div class="strip-thumb">
+                <img src="frames/v15-07.jpg" alt="Cena 07: Gratuito, aberto e aderente à LGPD" loading="lazy" decoding="async" />
+                <span class="strip-tc">02:42–03:11</span>
               </div>
-              <div class="board-meta">
-                <span class="board-num">05 / 08</span>
-                <span class="board-tc">01:39–02:11</span>
+              <div class="strip-meta">
+                <span class="strip-num">07</span>
+                <span class="strip-title">Gratuito, aberto e aderente à LGPD</span>
               </div>
-              <h3 class="board-title">O código vira placa azul opcional e comprovante A4 com QR</h3>
-              <p class="board-desc">Espécimes reais lado a lado · Placa física azul cobalto 2:1 (sem QR) e Comprovante A4 autodeclaratório com validação em territorios.afa.codes.</p>
-              <div class="board-foot">
-                <span>Fonte: Instituto ITGS · CNPJ 37.997.382/0001-80</span>
-                <button type="button" class="text-link" data-jump-btn="4">Ouvir cena →</button>
+            </button>
+            <button type="button" class="strip-card" data-jump="7">
+              <div class="strip-thumb">
+                <img src="frames/v15-08.jpg" alt="Cena 08: Faz o AFA!" loading="lazy" decoding="async" />
+                <span class="strip-tc">03:11–03:23</span>
               </div>
-            </article>
-            <article class="board-item" data-jump="5">
-              <div class="board-img-wrap">
-                <img src="frames/v14-06.jpg" alt="Cena 06: Boa Vista já tornou o endereço digital Lei 2.870/2026" loading="lazy" decoding="async" />
+              <div class="strip-meta">
+                <span class="strip-num">08</span>
+                <span class="strip-title">Faz o AFA!</span>
               </div>
-              <div class="board-meta">
-                <span class="board-num">06 / 08</span>
-                <span class="board-tc">02:11–02:42</span>
-              </div>
-              <h3 class="board-title">Boa Vista já tornou o endereço digital Lei 2.870/2026</h3>
-              <p class="board-desc">Díptico real no bairro João de Barro (30/11/2026) + marcos oficiais: Lei Municipal 2.870/2026, referência BANOC (UE), Dataprev e patente INPI.</p>
-              <div class="board-foot">
-                <span>Fonte: Município de Boa Vista · Lei 2.870/2026</span>
-                <button type="button" class="text-link" data-jump-btn="5">Ouvir cena →</button>
-              </div>
-            </article>
-            <article class="board-item" data-jump="6">
-              <div class="board-img-wrap">
-                <img src="frames/v14-07.jpg" alt="Cena 07: Gratuito para o cidadão, aberto para empresas e aderente à LGPD" loading="lazy" decoding="async" />
-              </div>
-              <div class="board-meta">
-                <span class="board-num">07 / 08</span>
-                <span class="board-tc">02:42–03:11</span>
-              </div>
-              <h3 class="board-title">Gratuito para o cidadão, aberto para empresas e aderente à LGPD</h3>
-              <p class="board-desc">Três pilares de governança institucional: custo zero para a população, API aberta (500 consultas/mês) e proteção de dados pessoais.</p>
-              <div class="board-foot">
-                <span>Fonte: Instituto ITGS · OSC sem fins lucrativos</span>
-                <button type="button" class="text-link" data-jump-btn="6">Ouvir cena →</button>
-              </div>
-            </article>
-            <article class="board-item" data-jump="7">
-              <div class="board-img-wrap">
-                <img src="frames/v14-08.jpg" alt="Cena 08: Gere seu endereço digital gratuito agora: Faz o AFA!" loading="lazy" decoding="async" />
-              </div>
-              <div class="board-meta">
-                <span class="board-num">08 / 08</span>
-                <span class="board-tc">03:11–03:23</span>
-              </div>
-              <h3 class="board-title">Gere seu endereço digital gratuito agora: Faz o AFA!</h3>
-              <p class="board-desc">Encerramento institucional em azul cobalto com chamada Faz o AFA!, acesso imediato em app.afa.codes e assinaturas oficiais ITGS e AFA.codes.</p>
-              <div class="board-foot">
-                <span>Fonte: app.afa.codes · cepdigital.org.br</span>
-                <button type="button" class="text-link" data-jump-btn="7">Ouvir cena →</button>
-              </div>
-            </article>
+            </button>
       </div>
     </div>
   </section>
 
-  <!-- FAIXA 04 · QUEBRA FULL-BLEED COBALTO COM OS 4 NÚMEROS VERIFICADOS -->
-  <section class="band band-cobalt" id="fatos">
+  <!-- APROVAÇÃO EM 1 TOQUE -->
+  <section class="approve-section" id="aprovar">
     <div class="wrap">
-      <div class="ledger">
-        <span>Base Factual Verificada · Padrão Institucional V4</span>
-        <span class="ledger-num">04 / 05</span>
-      </div>
-      <h2 class="finding">
-        Quatro números verificados <span class="accent-bright">sustentam o filme inteiro</span> sem promessa jurídica indevida.
-      </h2>
-
-      <div class="facts-grid">
-        <div class="fact-col">
-          <div class="fact-num">1 em 4</div>
-          <div class="fact-label">Endereços imprecisos no Brasil</div>
-          <div class="fact-sub">25% dos endereços cadastrados têm deficiência ou falta de número regular segundo o CNEFE/IBGE 2022.</div>
-        </div>
-        <div class="fact-col">
-          <div class="fact-num">4×4 m</div>
-          <div class="fact-label">Precisão na porta de casa</div>
-          <div class="fact-sub">Código de 8 caracteres (5+3) na grade Base32 do AFA.codes, sempre complementar ao CEP dos Correios.</div>
-        </div>
-        <div class="fact-col">
-          <div class="fact-num">1 min</div>
-          <div class="fact-label">Gratuito no navegador</div>
-          <div class="fact-sub">Gerado em app.afa.codes sem aplicativo e sem cadastro, com placa azul opcional e comprovante A4 com QR.</div>
-        </div>
-        <div class="fact-col">
-          <div class="fact-num">Lei 2.870</div>
-          <div class="fact-label">Reconhecimento legal em Boa Vista</div>
-          <div class="fact-sub">Lei Municipal 2.870/2026 em Roraima, alinhamento BANOC (UE), diálogo Dataprev e patente INPI BR 10 2026 013910 6.</div>
-        </div>
-      </div>
-
-      <div class="source-line">
-        <span>Fonte: IBGE/CNEFE 2022 · AFA.codes · Município de Boa Vista (RR) · Instituto ITGS (CNPJ 37.997.382/0001-80) · Comprovante autodeclaratório (não substitui escritura)</span>
-        <strong>Padrão Ofício V4</strong>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAIXA 05 · O PEDIDO EM 1 FRASE + APROVAÇÃO EM 1 CLIQUE -->
-  <section class="band band-white" id="aprovar">
-    <div class="wrap">
-      <div class="ledger">
-        <span>Próximo Passo · Liberação de Montagem</span>
-        <span class="ledger-num">05 / 05</span>
-      </div>
-      <h2 class="finding">
-        Para iniciar a montagem final esta semana, <span class="accent-green">confirme o padrão visual e o roteiro</span> em um clique.
-      </h2>
-      <p class="lead">
-        Se quiser ajustar alguma frase específica antes da edição final, basta anotar na janela de aprovação abaixo.
+      <h2 class="approve-title">Tudo alinhado para irmos à edição final?</h2>
+      <p class="approve-sub">
+        Confirme em um clique ou registre algum ajuste pontual nas cenas antes de fechar o filme completo.
       </p>
-
-      <div class="ask-actions">
-        <button type="button" class="btn-primary-ask" id="openApproveBottom">Aprovar padrão visual e roteiro</button>
-        <button type="button" class="btn-secondary-ask" id="copyQuickBtn">Copiar resumo da revisão</button>
+      <div class="approve-btns">
+        <button type="button" class="btn-approve-big" id="openBottom">Aprovar padrão visual e roteiro</button>
+        <button type="button" class="btn-outline-big" id="copyQuick">Copiar resumo da revisão</button>
       </div>
 
-      <footer class="site-footer">
+      <footer class="footer">
         <div class="footer-logos">
-          <img class="logo-itgs" src="referencia/logo-itgs-01.png" alt="Instituto ITGS" />
-          <span class="brand-sep" aria-hidden="true"></span>
-          <img class="logo-afa" src="referencia/logo-afa.png" alt="AFA.codes" />
+          <img class="itgs" src="referencia/logo-itgs-01.png" alt="Instituto ITGS" />
+          <span class="brand-div" aria-hidden="true"></span>
+          <img class="afa" src="referencia/logo-afa.png" alt="AFA.codes" />
         </div>
-        <div class="footer-note">
+        <div class="footer-copy">
           <strong>Instituto ITGS · AFA.codes</strong><br />
-          Apresentação executiva produzida por Blue Content · Uso restrito para validação
+          Prévia executiva produzida por Blue Content · Dados IBGE/CNEFE 2022 e Lei 2.870/2026
         </div>
       </footer>
     </div>
   </section>
 </main>
 
-<!-- MODAL PLANO DE APROVAÇÃO -->
-<div class="modal-backdrop" id="approveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3 id="modalTitle">Registrar aprovação ou ajuste</h3>
-      <button type="button" class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-sheet">
+    <div class="modal-top">
+      <h3 id="mTitle">Confirmar aprovação</h3>
+      <button type="button" class="modal-x" id="closeModal" aria-label="Fechar">×</button>
     </div>
-    <p style="margin:0 0 16px; font-size:14px; color:#475569;" id="modalStatus">
-      Padrão visual 16:9 (30s) e roteiro narrado (3m23s) prontos para liberação.
+    <p id="mStatus" style="margin:0 0 14px; font-size:14px; color:#64748B;">
+      Padrão visual (30s) e roteiro narrado (3m23s) prontos para seguir à edição final.
     </p>
-    <label for="notesField">Observações opcionais (deixe em branco se estiver tudo aprovado):</label>
-    <textarea id="notesField" placeholder="Ex.: Padrão de animação aprovado. Pode seguir para a edição final."></textarea>
-    <div class="modal-actions">
-      <button type="button" class="btn-primary-ask" id="sendWhatsBtn" style="flex:1;">Enviar confirmação no WhatsApp</button>
-      <button type="button" class="btn-secondary-ask" id="copyModalBtn">Copiar texto</button>
+    <textarea id="notesBox" placeholder="Observações opcionais (ex.: Pode seguir com a montagem final.)"></textarea>
+    <div class="modal-btns">
+      <button type="button" class="btn-approve-big" id="sendWa" style="flex:1; padding:13px 20px; font-size:15px;">Enviar no WhatsApp</button>
+      <button type="button" class="btn-outline-big" id="copyModal" style="padding:13px 20px; font-size:15px;">Copiar texto</button>
     </div>
   </div>
 </div>
@@ -955,14 +759,14 @@
 <audio id="voiceAudio" preload="metadata" src="som/voz-clonada-filipe-v12.m4a"></audio>
 <audio id="musicAudio" preload="metadata" src="som/trilha-piano-journey-v12.m4a"></audio>
 
-<script id="sb-data" type="application/json">{"duracao": 202.96, "cenas": [{"id": "C01", "num": "01", "start": 0.0, "end": 17.958, "tc": "00:00–00:18", "finding": "1 em cada 4 endereços é impreciso no Brasil", "speech": "No Brasil, um em cada quatro endereços cadastrados apresenta erro ou falta de informação. Para milhões de famílias em áreas rurais ou de expansão urbana, receber uma entrega, chamar um transporte ou fazer um cadastro básico ainda exige explicar ponto de referência toda vez.", "visual": "Animação editorial (Papel Branco) · Matriz de 100 pontos destacando os 25% de endereços sem número ou imprecisos (IBGE · CNEFE 2022).", "source": "Fonte: IBGE · CNEFE 2022", "img": "frames/v14-01.jpg"}, {"id": "C02", "num": "02", "start": 17.958, "end": 47.292, "tc": "00:18–00:47", "finding": "Em campo, o código abre a rota exata em um clique", "speech": "Eu sou o Filipe Rocha, do Instituto de Tecnologias Geo-Sociais, o ITGS. Somos uma organização sem fins lucrativos que mantém a iniciativa Endereço para Todos e desenvolve a tecnologia AFA Codes: um geocódigo logístico gratuito de oito caracteres que mostra a posição exata de cada endereço. [ENCAIXE REAL IMG_2594.MOV]: \"Então a pessoa não precisa declarar qual é o endereço dela: entra no bar do Nino Gato, vira à direita... Então o que era declaratório passa a ser um clique.\"", "visual": "Registro real em Boa Vista (30/11/2026) · Apresentação de Filipe Rocha + demonstração prática abrindo a rota no mapa do carro.", "source": "Fonte: Acervo de campo ITGS · Boa Vista (RR)", "img": "frames/v14-02.jpg"}, {"id": "C03", "num": "03", "start": 47.292, "end": 74.542, "tc": "00:47–01:15", "finding": "8 caracteres apontam qualquer porta em 4×4 metros", "speech": "O AFA Codes não substitui o CEP tradicional dos Correios. Ele atua como complemento de precisão. Enquanto o CEP identifica uma rua ou uma região ampla, o AFA divide o mapa em células fixas de quatro por quatro metros. Cada porta recebe um código próprio de oito caracteres que permanece o mesmo, inclusive onde a rua ainda não tem nome oficial ou se a denominação mudar no futuro.", "visual": "Cartografia sobre satélite real de Boa Vista · Comparação direta entre a escala do CEP tradicional e a célula de 4×4 m no portão.", "source": "Fonte: AFA.codes · Grade Base32 (nível 36)", "img": "frames/v14-03.jpg"}, {"id": "C04", "num": "04", "start": 74.542, "end": 99.125, "tc": "01:15–01:39", "finding": "O morador gera seu código em menos de 1 minuto", "speech": "Qualquer morador pode gerar o seu gratuitamente, em menos de um minuto, direto no navegador do celular, sem instalar aplicativo. Em app.afa.codes, você abre o mapa interativo, muda para satélite, marca a frente da casa e confirma. O código de oito caracteres aparece na hora. É só compartilhar o link e quem recebe já abre a rota no Google Maps, no Waze ou no Uber.", "visual": "Demonstração no navegador (app.afa.codes) · Três passos objetivos: abrir o mapa, tocar no portão e receber o código grátis sem cadastro.", "source": "Fonte: app.afa.codes · Gratuito e sem aplicativo", "img": "frames/v14-04.jpg"}, {"id": "C05", "num": "05", "start": 99.125, "end": 131.417, "tc": "01:39–02:11", "finding": "O código vira placa azul opcional e comprovante A4 com QR", "speech": "No mesmo cadastro, cada morador emite gratuitamente o seu comprovante de endereço digital, baseado na própria declaração de residência, com dois mapas de satélite e QR Code de consulta. Ele serve para fins logísticos e para cadastros nos órgãos e instituições que adotarem o endereço digital. Vale reforçar: o AFA não é escritura e não substitui regularização fundiária. E a placa azul física na fachada é opcional, porque o código já funciona apenas pelo celular.", "visual": "Espécimes reais lado a lado · Placa física azul cobalto 2:1 (sem QR) e Comprovante A4 autodeclaratório com validação em territorios.afa.codes.", "source": "Fonte: Instituto ITGS · CNPJ 37.997.382/0001-80", "img": "frames/v14-05.jpg"}, {"id": "C06", "num": "06", "start": 131.417, "end": 162.458, "tc": "02:11–02:42", "finding": "Boa Vista já tornou o endereço digital Lei 2.870/2026", "speech": "Em Boa Vista, a implantação no bairro João de Barro segue a Lei Municipal 2.870, de 2026, que instituiu o Endereçamento Digital no município. O ITGS traz para cá uma tecnologia brasileira já aplicada nos códigos BANOC, em Camarões, em projeto apoiado pela União Europeia, e contratada pela Dataprev, no Governo do Brasil. [ENCAIXE REAL IMG_2642.MOV]: \"Eu não estou mais escondida dentro de Boa Vista. Hoje eu tenho uma localização.\"", "visual": "Díptico real no bairro João de Barro (30/11/2026) + marcos oficiais: Lei Municipal 2.870/2026, referência BANOC (UE), Dataprev e patente INPI.", "source": "Fonte: Município de Boa Vista · Lei 2.870/2026", "img": "frames/v14-06.jpg"}, {"id": "C07", "num": "07", "start": 162.458, "end": 190.833, "tc": "02:42–03:11", "finding": "Gratuito para o cidadão, aberto para empresas e aderente à LGPD", "speech": "Para a população, o endereço digital é gratuito. Em Boa Vista, o ITGS mobiliza parceiros financiadores para apoiar a implantação e disponibiliza uma API de decodificação com faixa gratuita de até quinhentas consultas por mês para prefeituras e logística. Tudo dentro da LGPD: o código retorna apenas a posição geográfica no mapa e nunca expõe nome, CPF ou CNPJ.", "visual": "Três pilares de governança institucional: custo zero para a população, API aberta (500 consultas/mês) e proteção de dados pessoais.", "source": "Fonte: Instituto ITGS · OSC sem fins lucrativos", "img": "frames/v14-07.jpg"}, {"id": "C08", "num": "08", "start": 190.833, "end": 202.958, "tc": "03:11–03:23", "finding": "Gere seu endereço digital gratuito agora: Faz o AFA!", "speech": "Acesse agora app.afa.codes, gere gratuitamente o seu código de oito caracteres com precisão de quatro por quatro metros e Faz o AFA!", "visual": "Encerramento institucional em azul cobalto com chamada Faz o AFA!, acesso imediato em app.afa.codes e assinaturas oficiais ITGS e AFA.codes.", "source": "Fonte: app.afa.codes · cepdigital.org.br", "img": "frames/v14-08.jpg"}], "voz": "som/voz-clonada-filipe-v12.m4a", "trilha": "som/trilha-piano-journey-v12.m4a"}</script>
+<script id="sb-data" type="application/json">{"duracao": 202.96, "cenas": [{"id": "C01", "num": "01", "start": 0.0, "end": 17.958, "tc": "00:00–00:18", "title": "1 em cada 4 endereços é impreciso", "speech": "No Brasil, um em cada quatro endereços cadastrados apresenta erro ou falta de informação. Para milhões de famílias em áreas rurais ou de expansão urbana, receber uma entrega, chamar um transporte ou fazer um cadastro básico ainda exige explicar ponto de referência toda vez.", "visual": "Metáfora visual das casas abrindo para o cenário nacional (IBGE · CNEFE 2022).", "img": "frames/v15-01.jpg"}, {"id": "C02", "num": "02", "start": 17.958, "end": 47.292, "tc": "00:18–00:47", "title": "A rota abre em um clique", "speech": "Eu sou o Filipe Rocha, do Instituto de Tecnologias Geo-Sociais, o ITGS. Somos uma organização sem fins lucrativos que mantém a iniciativa Endereço para Todos e desenvolve a tecnologia AFA Codes: um geocódigo logístico gratuito de oito caracteres que mostra a posição exata de cada endereço. [ENCAIXE REAL IMG_2594.MOV]: \"Então a pessoa não precisa declarar qual é o endereço dela: entra no bar do Nino Gato, vira à direita... Então o que era declaratório passa a ser um clique.\"", "visual": "Filipe Rocha em campo em Boa Vista mostrando a localização real no mapa.", "img": "frames/v15-02.jpg"}, {"id": "C03", "num": "03", "start": 47.292, "end": 74.542, "tc": "00:47–01:15", "title": "Do CEP da rua aos 4×4 metros", "speech": "O AFA Codes não substitui o CEP tradicional dos Correios. Ele atua como complemento de precisão. Enquanto o CEP identifica uma rua ou uma região ampla, o AFA divide o mapa em células fixas de quatro por quatro metros. Cada porta recebe um código próprio de oito caracteres que permanece o mesmo, inclusive onde a rua ainda não tem nome oficial ou se a denominação mudar no futuro.", "visual": "Mergulho de satélite do raio vago do CEP até a célula exata na porta.", "img": "frames/v15-03.jpg"}, {"id": "C04", "num": "04", "start": 74.542, "end": 99.125, "tc": "01:15–01:39", "title": "Abre o mapa, toca na porta, pronto", "speech": "Qualquer morador pode gerar o seu gratuitamente, em menos de um minuto, direto no navegador do celular, sem instalar aplicativo. Em app.afa.codes, você abre o mapa interativo, muda para satélite, marca a frente da casa e confirma. O código de oito caracteres aparece na hora. É só compartilhar o link e quem recebe já abre a rota no Google Maps, no Waze ou no Uber.", "visual": "Geração gratuita em menos de 1 minuto direto no navegador app.afa.codes.", "img": "frames/v15-04.jpg"}, {"id": "C05", "num": "05", "start": 99.125, "end": 131.417, "tc": "01:39–02:11", "title": "Placa azul e comprovante com QR", "speech": "No mesmo cadastro, cada morador emite gratuitamente o seu comprovante de endereço digital, baseado na própria declaração de residência, com dois mapas de satélite e QR Code de consulta. Ele serve para fins logísticos e para cadastros nos órgãos e instituições que adotarem o endereço digital. Vale reforçar: o AFA não é escritura e não substitui regularização fundiária. E a placa azul física na fachada é opcional, porque o código já funciona apenas pelo celular.", "visual": "Placa física opcional sem QR + Comprovante A4 autodeclaratório validado online.", "img": "frames/v15-05.jpg"}, {"id": "C06", "num": "06", "start": 131.417, "end": 162.458, "tc": "02:11–02:42", "title": "Boa Vista: Lei 2.870/2026 na rua", "speech": "Em Boa Vista, a implantação no bairro João de Barro segue a Lei Municipal 2.870, de 2026, que instituiu o Endereçamento Digital no município. O ITGS traz para cá uma tecnologia brasileira já aplicada nos códigos BANOC, em Camarões, em projeto apoiado pela União Europeia, e contratada pela Dataprev, no Governo do Brasil. [ENCAIXE REAL IMG_2642.MOV]: \"Eu não estou mais escondida dentro de Boa Vista. Hoje eu tenho uma localização.\"", "visual": "Registros reais no bairro João de Barro e marcos institucionais do ITGS.", "img": "frames/v15-06.jpg"}, {"id": "C07", "num": "07", "start": 162.458, "end": 190.833, "tc": "02:42–03:11", "title": "Gratuito, aberto e aderente à LGPD", "speech": "Para a população, o endereço digital é gratuito. Em Boa Vista, o ITGS mobiliza parceiros financiadores para apoiar a implantação e disponibiliza uma API de decodificação com faixa gratuita de até quinhentas consultas por mês para prefeituras e logística. Tudo dentro da LGPD: o código retorna apenas a posição geográfica no mapa e nunca expõe nome, CPF ou CNPJ.", "visual": "Custo zero para moradores, API aberta (500/mês) e privacidade garantida.", "img": "frames/v15-07.jpg"}, {"id": "C08", "num": "08", "start": 190.833, "end": 202.958, "tc": "03:11–03:23", "title": "Faz o AFA!", "speech": "Acesse agora app.afa.codes, gere gratuitamente o seu código de oito caracteres com precisão de quatro por quatro metros e Faz o AFA!", "visual": "Chamada final com app.afa.codes e marcas oficiais Instituto ITGS e AFA.codes.", "img": "frames/v15-08.jpg"}]}</script>
 <script>
 (() => {
   const data = JSON.parse(document.getElementById("sb-data").textContent);
   const cenas = data.cenas;
   const dur = data.duracao;
 
-  const motionVideo = document.getElementById("motionVideo");
+  const video = document.getElementById("motionVideo");
   const voice = document.getElementById("voiceAudio");
   const music = document.getElementById("musicAudio");
   const stageImg = document.getElementById("stageImg");
@@ -971,198 +775,150 @@
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
   const musicBtn = document.getElementById("musicBtn");
-  const timeReadout = document.getElementById("timeReadout");
-  const sceneNum = document.getElementById("sceneNum");
-  const sceneTc = document.getElementById("sceneTc");
-  const sceneTitle = document.getElementById("sceneTitle");
-  const sceneSpeech = document.getElementById("sceneSpeech");
-  const sceneVisual = document.getElementById("sceneVisual");
-  const approveSceneBtn = document.getElementById("approveSceneBtn");
-  const approvedCounter = document.getElementById("approvedCounter");
-  const sceneIndex = document.getElementById("sceneIndex");
-  const modal = document.getElementById("approveModal");
-  const notesField = document.getElementById("notesField");
-  const modalStatus = document.getElementById("modalStatus");
+  const timeTxt = document.getElementById("timeTxt");
+  const scNum = document.getElementById("scNum");
+  const scTc = document.getElementById("scTc");
+  const scTitle = document.getElementById("scTitle");
+  const scSpeech = document.getElementById("scSpeech");
+  const scVisual = document.getElementById("scVisual");
+  const checkBtn = document.getElementById("checkSceneBtn");
+  const checkCount = document.getElementById("checkCount");
+  const cards = Array.from(document.querySelectorAll(".strip-card"));
+  const modal = document.getElementById("modal");
+  const notesBox = document.getElementById("notesBox");
+  const mStatus = document.getElementById("mStatus");
   const toast = document.getElementById("toast");
 
-  let activeIdx = 0;
+  let active = 0;
   let musicOn = true;
-  const approved = new Set(JSON.parse(localStorage.getItem("itgs_v14_approved") || "[]"));
+  const approved = new Set(JSON.parse(localStorage.getItem("itgs_v15_ok") || "[]"));
 
   const fmt = (s) => {
     const t = Math.max(0, Math.floor(s));
-    const m = Math.floor(t / 60);
-    const r = t % 60;
-    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
   };
-
-  const showToast = (msg) => {
+  const ping = (msg) => {
     toast.textContent = msg;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2600);
+    setTimeout(() => toast.classList.remove("show"), 2500);
   };
 
-  // Construir abas das 8 cenas
-  cenas.forEach((c, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "scene-tab";
-    btn.setAttribute("role", "tab");
-    btn.innerHTML = `<span class="t-num">${c.num}</span><span class="t-tc">${c.tc}</span>`;
-    btn.addEventListener("click", () => jumpTo(idx, true));
-    sceneIndex.appendChild(btn);
-  });
-
-  const renderScene = (idx) => {
-    activeIdx = idx;
+  const render = (idx) => {
+    active = idx;
     const c = cenas[idx];
     stageImg.src = c.img;
-    stageImg.alt = `Cena ${c.num}: ${c.finding}`;
-    sceneNum.textContent = `Cena ${c.num} / 08`;
-    sceneTc.textContent = c.tc;
-    sceneTitle.textContent = c.finding;
-    sceneSpeech.textContent = c.speech;
-    sceneVisual.textContent = c.visual;
-
-    const isOk = approved.has(c.id);
-    approveSceneBtn.classList.toggle("is-ok", isOk);
-    approveSceneBtn.textContent = isOk ? "✓ Cena aprovada" : "Marcar cena como aprovada";
-    approvedCounter.textContent = `${approved.size} de ${cenas.length} cenas marcadas`;
-
-    Array.from(sceneIndex.children).forEach((el, i) => {
+    stageImg.alt = `Cena ${c.num}: ${c.title}`;
+    scNum.textContent = `Cena ${c.num} / 08`;
+    scTc.textContent = c.tc;
+    scTitle.textContent = c.title;
+    scSpeech.textContent = c.speech;
+    scVisual.textContent = c.visual;
+    const ok = approved.has(c.id);
+    checkBtn.classList.toggle("is-ok", ok);
+    checkBtn.textContent = ok ? "✓ Cena aprovada" : "Marcar cena como aprovada";
+    checkCount.textContent = `${approved.size} de 8 marcadas`;
+    cards.forEach((el, i) => {
       el.classList.toggle("active", i === idx);
       el.classList.toggle("approved", approved.has(cenas[i].id));
-      el.setAttribute("aria-selected", i === idx ? "true" : "false");
     });
   };
 
-  const syncPlayUI = (playing) => {
-    playBtn.textContent = playing ? "❚❚ Pausar roteiro" : "▶ Ouvir roteiro";
-  };
-
-  const stopStoryboard = () => {
+  const stopStory = () => {
     voice.pause();
     music.pause();
-    syncPlayUI(false);
+    playBtn.textContent = "▶ Ouvir roteiro";
   };
-
-  const startStoryboard = () => {
-    if (!motionVideo.paused) motionVideo.pause();
+  const startStory = () => {
+    if (!video.paused) video.pause();
     music.currentTime = voice.currentTime;
     music.volume = musicOn ? 0.85 : 0;
     voice.play().catch(() => {});
     if (musicOn) music.play().catch(() => {});
-    syncPlayUI(true);
+    playBtn.textContent = "❚❚ Pausar roteiro";
   };
-
-  const jumpTo = (idx, autoPlay) => {
+  const jump = (idx, playNow) => {
     const c = cenas[idx];
     voice.currentTime = c.start + 0.05;
     music.currentTime = c.start + 0.05;
     scrub.value = c.start;
-    timeReadout.textContent = `${fmt(c.start)} / ${fmt(dur)}`;
-    renderScene(idx);
-    if (autoPlay) startStoryboard();
+    timeTxt.textContent = `${fmt(c.start)} / ${fmt(dur)}`;
+    render(idx);
+    if (playNow) startStory();
   };
 
-  // Pausa mútua entre o vídeo de 30s e o roteiro narrado de 3m23s
-  motionVideo.addEventListener("play", () => {
-    if (!voice.paused) stopStoryboard();
-  });
-
-  playBtn.addEventListener("click", () => {
-    if (voice.paused) startStoryboard();
-    else stopStoryboard();
-  });
-  prevBtn.addEventListener("click", () => jumpTo(Math.max(0, activeIdx - 1), !voice.paused));
-  nextBtn.addEventListener("click", () => jumpTo(Math.min(cenas.length - 1, activeIdx + 1), !voice.paused));
-
+  video.addEventListener("play", () => { if (!voice.paused) stopStory(); });
+  playBtn.addEventListener("click", () => voice.paused ? startStory() : stopStory());
+  prevBtn.addEventListener("click", () => jump(Math.max(0, active - 1), !voice.paused));
+  nextBtn.addEventListener("click", () => jump(Math.min(cenas.length - 1, active + 1), !voice.paused));
   musicBtn.addEventListener("click", () => {
     musicOn = !musicOn;
     musicBtn.setAttribute("aria-pressed", musicOn ? "true" : "false");
-    musicBtn.textContent = musicOn ? "Trilha: Ligada" : "Trilha: Desligada";
+    musicBtn.textContent = musicOn ? "Trilha ligada" : "Trilha desligada";
     music.volume = musicOn ? 0.85 : 0;
-    if (musicOn && !voice.paused) {
-      music.currentTime = voice.currentTime;
-      music.play().catch(() => {});
-    } else {
-      music.pause();
-    }
+    if (musicOn && !voice.paused) { music.currentTime = voice.currentTime; music.play().catch(() => {}); }
+    else music.pause();
   });
 
   scrub.addEventListener("input", () => {
     const t = parseFloat(scrub.value);
     voice.currentTime = t;
     music.currentTime = t;
-    timeReadout.textContent = `${fmt(t)} / ${fmt(dur)}`;
-    const found = cenas.findIndex((c) => t >= c.start && t < c.end);
-    if (found !== -1 && found !== activeIdx) renderScene(found);
+    timeTxt.textContent = `${fmt(t)} / ${fmt(dur)}`;
+    const i = cenas.findIndex((c) => t >= c.start && t < c.end);
+    if (i !== -1 && i !== active) render(i);
   });
-
   voice.addEventListener("timeupdate", () => {
     const t = voice.currentTime;
     scrub.value = t;
-    timeReadout.textContent = `${fmt(t)} / ${fmt(dur)}`;
+    timeTxt.textContent = `${fmt(t)} / ${fmt(dur)}`;
     if (musicOn && Math.abs(music.currentTime - t) > 0.25) music.currentTime = t;
-    const found = cenas.findIndex((c) => t >= c.start && t < c.end);
-    if (found !== -1 && found !== activeIdx) renderScene(found);
+    const i = cenas.findIndex((c) => t >= c.start && t < c.end);
+    if (i !== -1 && i !== active) render(i);
   });
-  voice.addEventListener("ended", () => stopStoryboard());
+  voice.addEventListener("ended", stopStory);
 
-  approveSceneBtn.addEventListener("click", () => {
-    const id = cenas[activeIdx].id;
-    if (approved.has(id)) approved.delete(id);
-    else approved.add(id);
-    localStorage.setItem("itgs_v14_approved", JSON.stringify(Array.from(approved)));
-    renderScene(activeIdx);
+  checkBtn.addEventListener("click", () => {
+    const id = cenas[active].id;
+    if (approved.has(id)) approved.delete(id); else approved.add(id);
+    localStorage.setItem("itgs_v15_ok", JSON.stringify(Array.from(approved)));
+    render(active);
   });
 
-  // Saltar ao clicar nas pranchas da seção 03
-  document.querySelectorAll("[data-jump], [data-jump-btn]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      const idx = parseInt(el.dataset.jump ?? el.dataset.jumpBtn, 10);
-      if (!Number.isNaN(idx)) {
-        e.stopPropagation();
-        document.getElementById("roteiro").scrollIntoView({ behavior: "smooth" });
-        jumpTo(idx, true);
-      }
+  cards.forEach((el) => {
+    el.addEventListener("click", () => {
+      const i = parseInt(el.dataset.jump, 10);
+      document.getElementById("roteiro").scrollIntoView({ behavior: "smooth" });
+      jump(i, true);
     });
   });
 
-  // Modal de aprovação
-  const buildSummaryText = () => {
-    const notes = notesField.value.trim();
-    const list = approved.size ? `Cenas marcadas: ${Array.from(approved).sort().join(", ")}.` : "Revisão completa do padrão visual (30s) e do roteiro (3m23s).";
-    return `Aprovação do Filme Institucional "Faz o AFA!" (Instituto ITGS / AFA.codes)\n${list}\n${notes ? "Observações: " + notes : "Status: Padrão de animação e roteiro aprovados para montagem final."}`;
+  const summaryText = () => {
+    const notes = notesBox.value.trim();
+    const list = approved.size ? `Cenas aprovadas: ${Array.from(approved).sort().join(", ")}.` : "Revisão completa do vídeo de 30s e do roteiro de 3m23s.";
+    return `Aprovação do Filme Institucional "Faz o AFA!" (Instituto ITGS / AFA.codes)\n${list}\n${notes ? "Observações: " + notes : "Status: Padrão visual e roteiro aprovados para montagem final."}`;
   };
-
-  const openModal = () => {
-    modalStatus.textContent = approved.size
+  const openM = () => {
+    mStatus.textContent = approved.size
       ? `${approved.size} de 8 cenas marcadas como aprovadas. Adicione observações opcionais abaixo.`
-      : `Padrão visual 16:9 (30s) e roteiro narrado (3m23s) prontos para confirmação.`;
+      : `Padrão visual (30s) e roteiro narrado (3m23s) prontos para liberação.`;
     modal.classList.add("open");
   };
-  document.getElementById("openApproveTop").addEventListener("click", openModal);
-  document.getElementById("openApproveBottom").addEventListener("click", openModal);
+  document.getElementById("openTop").addEventListener("click", openM);
+  document.getElementById("openBottom").addEventListener("click", openM);
   document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-  const copySummary = async () => {
-    try {
-      await navigator.clipboard.writeText(buildSummaryText());
-      showToast("Resumo copiado com sucesso.");
-    } catch {
-      showToast("Selecione e copie o texto da caixa.");
-    }
+  const doCopy = async () => {
+    try { await navigator.clipboard.writeText(summaryText()); ping("Resumo copiado."); }
+    catch { ping("Copie o texto acima."); }
   };
-  document.getElementById("copyQuickBtn").addEventListener("click", copySummary);
-  document.getElementById("copyModalBtn").addEventListener("click", copySummary);
-  document.getElementById("sendWhatsBtn").addEventListener("click", () => {
-    const url = "https://wa.me/?text=" + encodeURIComponent(buildSummaryText());
-    window.open(url, "_blank", "noopener");
+  document.getElementById("copyQuick").addEventListener("click", doCopy);
+  document.getElementById("copyModal").addEventListener("click", doCopy);
+  document.getElementById("sendWa").addEventListener("click", () => {
+    window.open("https://wa.me/?text=" + encodeURIComponent(summaryText()), "_blank", "noopener");
   });
 
-  renderScene(0);
+  render(0);
 })();
 </script>
 </body>
